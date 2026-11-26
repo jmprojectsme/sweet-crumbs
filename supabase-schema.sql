@@ -210,6 +210,12 @@ alter table public.orders add constraint orders_tracking_url_check check (
   tracking_url is null or (tracking_url ~* '^https?://' and length(tracking_url) <= 500)
 );
 
+-- ---------- TABLE ACCESS (the row rules below then decide what each user may see/do) ----------
+grant usage on schema public to anon, authenticated;
+grant insert on public.orders to anon;
+grant select on public.settings to anon;
+grant select, insert, update, delete on public.orders, public.products, public.settings to authenticated;
+
 -- ---------- ROW LEVEL SECURITY ----------
 alter table public.products enable row level security;
 alter table public.orders   enable row level security;
