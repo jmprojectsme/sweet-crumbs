@@ -19,9 +19,9 @@ const CONFIG = {
   orderPrefix: 'SC',
   officeLabel: 'Office delivery',  // you bring the order to work (no delivery fee)
 
-  useSupabase: false,              // <-- set to true when your Supabase is ready
-  supabaseUrl: 'https://YOUR-PROJECT-ID.supabase.co',
-  supabaseAnonKey: 'YOUR-ANON-PUBLIC-KEY',
+  useSupabase: true,               // live: data is saved in Supabase
+  supabaseUrl: 'https://sscvzyscoolcyimdpvlw.supabase.co',
+  supabaseAnonKey: 'sb_publishable_V3pm0C9JZOw6njno7AVRuQ_X7LAslni',  // public key; the database rules protect your data
 
   // Defaults for the Settings page (the owner changes these in Admin → Settings)
   accepting: true,

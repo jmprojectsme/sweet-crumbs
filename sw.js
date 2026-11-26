@@ -4,7 +4,7 @@
    - Supabase, fonts and anything from another site: never touched or saved here,
      so order data is always live and never stored in this cache.
    Change VERSION when you want to force every phone to drop its old saved files. */
-const VERSION = 'sweet-crumbs-v2';
+const VERSION = 'sweet-crumbs-v3';
 const APP_FILES = ['./', './index.html', './style.css', './script.js', './manifest.json',
   './admin/', './admin/index.html', './admin/manifest.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
