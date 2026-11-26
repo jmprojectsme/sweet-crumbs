@@ -866,7 +866,7 @@ async function showAdmin() {
     ? 'Use the owner account created in Supabase → Authentication → Users.'
     : `Demo mode logins: <b>${esc(CONFIG.mockAdmins[0].email)}</b> / <b>${esc(CONFIG.mockAdmins[0].password)}</b> or <b>${esc(CONFIG.mockAdmins[1].email)}</b> / <b>${esc(CONFIG.mockAdmins[1].password)}</b>`;
   let logged = false;
-  try { logged = await api.isLoggedIn(); } catch { /* not logged in */ }
+  try { logged = await api.isLoggedIn(); } catch (e) { showAdminError(e); }
   state.isAdmin = !!logged;
   state.adminEmail = logged ? await api.currentEmail().catch(() => null) : null;
   updateBadge();
@@ -884,6 +884,15 @@ async function showAdmin() {
       $('#adminContent').innerHTML = errorHTML(e);
     }
   }
+}
+// Startup problems on the admin page are shown on the login card (the panel is hidden then)
+function showAdminError(e) {
+  const card = $('#adminLogin');
+  if (!card) return;
+  card.hidden = false;
+  let box = $('#adminError');
+  if (!box) { box = document.createElement('div'); box.id = 'adminError'; card.prepend(box); }
+  box.innerHTML = `<div class="error-box" style="margin-bottom:14px">Can't connect: ${esc(e && e.message ? e.message : e)}</div>`;
 }
 // Opened from a password-reset email
 function showRecovery() {
@@ -1868,8 +1877,14 @@ function bindEvents() {
         await showAdmin();
         toast('Welcome back');
       } catch (err) {
-        if (!/Too many attempts/.test(err.message || '')) loginGuard.fail();
-        toast(/Too many attempts/.test(err.message || '') ? err.message : 'Wrong email or password');
+        const msg = (err && err.message) || '';
+        const wrongPw = /invalid login credentials|wrong email or password/i.test(msg);
+        if (wrongPw) loginGuard.fail();
+        toast(/Too many attempts/.test(msg) ? msg
+          : wrongPw ? 'Wrong email or password'
+          : /email not confirmed/i.test(msg) ? 'This account is not confirmed. In Supabase, open the user and confirm it (or recreate it with Auto Confirm).'
+          : /fetch|network/i.test(msg) ? 'Cannot reach Supabase. Check your internet connection.'
+          : 'Login failed: ' + msg);
       }
       btn.disabled = false;
     }
@@ -1899,7 +1914,8 @@ async function boot() {
     await api.init();
     try { applySettings(await api.getSettings()); } catch { /* keep defaults if settings can't load */ }
   } catch (e) {
-    const box = $('#productGrid') || $('#adminContent');
+    if (APP === 'admin') { showAdminError(e); return; }
+    const box = $('#productGrid');
     if (box) box.innerHTML = errorHTML(e);
     return;
   }
