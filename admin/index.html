@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1F1814">
+  <!-- Security: only allow scripts/styles/connections from trusted sources (blocks injected scripts) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Installable app (PWA) -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="../icons/admin-192.png">
+  <link rel="apple-touch-icon" href="../icons/admin-apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SC Admin">
+  <title>Sweet Crumbs Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-app="admin" class="admin-app">
+
+  <!-- ========== TOP BAR ========== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" id="brandMark">SC</span>
+      <span id="shopName">Bakeshop</span>
+    </div>
+    <span class="mode-badge" id="modeBadge">Owner login</span>
+  </header>
+
+  <main>
+    <section id="view-admin" class="view active">
+      <!-- Login -->
+      <div id="adminLogin" class="card login-card" hidden>
+        <span class="eyebrow dark">Back office</span>
+        <h2>Owner login</h2>
+        <p class="muted">Manage orders, products, reports and settings.</p>
+        <form id="loginForm">
+          <label>Email<input name="email" type="email" required maxlength="120" autocomplete="username"></label>
+          <label>Password<input name="password" type="password" required maxlength="128" autocomplete="current-password"></label>
+          <button class="btn primary block" type="submit">Log in</button>
+        </form>
+        <button class="link-btn forgot" data-action="forgot">Forgot password?</button>
+        <p class="hint" id="loginHint"></p>
+      </div>
+
+      <!-- Set a new password (opened from the reset email) -->
+      <div id="recoveryCard" class="card login-card" hidden>
+        <span class="eyebrow dark">Password reset</span>
+        <h2>Set a new password</h2>
+        <form id="recoveryForm">
+          <label>New password<input name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+          <label>Repeat new password<input name="confirm" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+          <button class="btn primary block" type="submit">Save new password</button>
+        </form>
+      </div>
+
+      <!-- Admin panel -->
+      <div id="adminPanel" hidden>
+        <div class="admin-tabs">
+          <button class="tab active" data-tab="dashboard">Overview</button>
+          <button class="tab" data-tab="orders">Orders</button>
+          <button class="tab" data-tab="products">Products</button>
+          <button class="tab" data-tab="reports">Reports</button>
+          <button class="tab" data-tab="settings">Settings</button>
+          <button class="tab" data-tab="data">Data</button>
+        </div>
+        <div id="adminContent"></div>
+      </div>
+      <p class="admin-foot"><a href="../" target="_blank" rel="noopener">Open the customer shop ↗</a></p>
+    </section>
+  </main>
+
+  <!-- ========== SHEET / MODAL ========== -->
+  <div id="sheet" class="sheet-backdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div id="sheetContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

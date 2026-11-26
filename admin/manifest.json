@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Sweet Crumbs Admin",
+  "short_name": "SC Admin",
+  "description": "Orders, products, reports and settings for Sweet Crumbs.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F3EE",
+  "theme_color": "#1F1814",
+  "icons": [
+    { "src": "../icons/admin-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../icons/admin-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../icons/admin-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

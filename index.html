@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1F1814">
+  <!-- Security: only allow scripts/styles/connections from trusted sources (blocks injected scripts) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Installable app (PWA) -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sweet Crumbs">
+  <title>Sweet Crumbs · Order online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-app="shop">
+
+  <!-- ========== TOP BAR ========== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" id="brandMark">SC</span>
+      <span id="shopName">Bakeshop</span>
+    </div>
+    <span class="mode-badge" id="modeBadge">Guest</span>
+  </header>
+
+  <main>
+    <!-- ========== SHOP ========== -->
+    <section id="view-shop" class="view active">
+      <div class="hero">
+        <span class="eyebrow">Home Bakery · Pre-order</span>
+        <h1>Baked fresh.<br><em>Made to order.</em></h1>
+        <div class="rule"></div>
+        <p id="heroText">Order ahead for pickup or delivery.</p>
+        <a id="contactLink" class="hero-contact" href="#" target="_blank" rel="noopener" hidden>Message us</a>
+      </div>
+
+      <div id="shopNotice"></div>
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search the menu" autocomplete="off">
+      </div>
+      <div class="chips" id="categoryChips"></div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <!-- ========== TRACK ========== -->
+    <section id="view-track" class="view">
+      <span class="eyebrow dark">Order status</span>
+      <h2 class="page-title">Track your order</h2>
+      <form id="trackForm" class="card track-form">
+        <label>Order code
+          <input id="trackCode" name="code" placeholder="SC-XXXXXX" required autocomplete="off">
+        </label>
+        <button class="btn primary" type="submit">Track</button>
+      </form>
+      <div id="recentOrders"></div>
+      <div id="trackResult"></div>
+    </section>
+  </main>
+
+  <!-- ========== FLOATING CART BAR ========== -->
+  <button id="cartBar" class="cart-bar" data-action="open-cart" hidden>
+    <span class="cart-count" id="cartCount">0</span>
+    <span>View order</span>
+    <b id="cartTotal">₱0.00</b>
+  </button>
+
+  <!-- ========== BOTTOM NAV ========== -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="shop">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Menu
+    </button>
+    <button class="nav-btn" data-view="track">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></svg>Track
+    </button>
+  </nav>
+
+  <!-- ========== SHEET / MODAL ========== -->
+  <div id="sheet" class="sheet-backdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div id="sheetContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <!-- Supabase JS (only used when CONFIG.useSupabase = true) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
